@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Summary History</title>
+
+    <style>
+        body {
+          margin: 0;
+          font-family: 'Segoe UI', sans-serif;
+          background: linear-gradient(135deg, #eef2ff, #f3f4f6);
+        }
+
+        .main-container {
+          padding: 40px;
+          text-align: center;
+        }
+
+        .main-title {
+          font-size: 2.5rem;
+          font-weight: 700;
+          margin-bottom: 10px;
+        }
+
+        .subtitle {
+          color: #666;
+          margin-bottom: 30px;
+        }
+
+        .history-container {
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+
+        .history-card {
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+          margin-bottom: 25px;
+          overflow: hidden;
+          text-align: left;
+        }
+
+        .history-header {
+          background: linear-gradient(90deg, #6366f1, #8b5cf6);
+          color: white;
+          padding: 12px 20px;
+          font-weight: 600;
+        }
+
+        .history-body {
+          padding: 20px;
+        }
+
+        .history-section {
+          margin-bottom: 15px;
+        }
+
+        .history-section h4 {
+          margin-bottom: 5px;
+          color: #6366f1;
+        }
+
+        .history-section p {
+          color: #444;
+          line-height: 1.6;
+        }
+
+        .history-buttons {
+          margin-top: 30px;
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+        }
+
+        .primary-btn {
+          padding: 10px 20px;
+          border-radius: 6px;
+          background: linear-gradient(90deg, #6366f1, #8b5cf6);
+          color: white;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .primary-btn:hover {
+          opacity: 0.9;
+        }
+
+        .danger-btn {
+          padding: 10px 20px;
+          border-radius: 6px;
+          background: #ef4444;
+          color: white;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .danger-btn:hover {
+          opacity: 0.9;
+        }
+
+        .empty-state {
+          text-align: center;
+          color: #888;
+          margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+          .history-buttons {
+            flex-direction: column;
+            align-items: center;
+          }
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1 class="main-title">📜 Summary History</h1>
+    <p class="subtitle">Your last 5 generated summaries</p>
+
+    <div class="history-container">
+
+        {% if history %}
+            {% for item in history %}
+                <div class="history-card">
+                    <div class="history-header">
+                        Summary #{{ loop.index }}
+                    </div>
+
+                    <div class="history-body">
+                        <div class="history-section">
+                            <h4>Original Text</h4>
+                            <p>{{ item.original }}</p>
+                        </div>
+
+                        <div class="history-section">
+                            <h4>Summary</h4>
+                            <p>{{ item.summary }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <p><strong>No history yet.</strong></p>
+                <p>Generate a summary to see it here.</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <div class="history-buttons">
+        <a href="{{ url_for('clear_history') }}" class="danger-btn">
+            Clear History
+        </a>
+
+        <a href="{{ url_for('index') }}" class="primary-btn">
+            Back to Summarizer
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

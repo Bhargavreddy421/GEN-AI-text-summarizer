@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text Summarizer</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="main-container">
+
+    <h1 class="main-title">✨ AI Text Summarizer</h1>
+    <p class="subtitle">Transform lengthy text into concise summaries using advanced AI</p>
+
+   
+    <!-- History Button -->
+    <div style="margin-bottom: 30px;">
+        <a href="{{ url_for('history') }}" class="primary-btn" style="text-decoration:none; padding:10px 20px;">
+            📜 View History
+        </a>
+    </div>
+
+    <div class="card-container">
+
+        <!-- LEFT CARD -->
+        <div class="card">
+            <div class="card-header">
+                <span>Input Text</span>
+                <span id="counter">0 characters • 0 words</span>
+            </div>
+
+            <div class="card-body">
+                <form method="POST">
+                    <textarea name="text"
+                              id="inputText"
+                              placeholder="Enter or paste your text here..."
+                              oninput="updateCounter()">{{ text_input }}</textarea>
+
+                    <div class="button-group">
+                        <button type="submit" class="primary-btn">
+                            Summarize Text
+                        </button>
+                        <button type="button" class="secondary-btn" onclick="clearText()">
+                            Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT CARD -->
+        <div class="card">
+            <div class="card-header">
+                Summary Result
+            </div>
+
+            <div class="card-body summary-area">
+                {% if summary %}
+                    {{ summary }}
+                {% else %}
+                    <div class="empty-state">
+                        <p><strong>No Summary Yet</strong></p>
+                        <p>Enter text and click "Summarize Text" to generate summary.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function updateCounter() {
+    const text = document.getElementById("inputText").value;
+    const charCount = text.length;
+    const wordCount = text.trim() === "" ? 0 : text.trim().split(/\s+/).length;
+    document.getElementById("counter").innerText =
+        charCount + " characters • " + wordCount + " words";
+}
+
+function clearText() {
+    document.getElementById("inputText").value = "";
+    updateCounter();
+}
+</script>
+
+</body>
+</html>
